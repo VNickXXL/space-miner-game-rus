@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
-<html lang="zh-TW">
+<!DOCTYPE html>
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>太空採礦 - Space Miner</title>
+    <title>Космический шахтёр — Space Miner</title>
     <style>
         :root {
             --primary: #6c5ce7;
@@ -95,6 +95,7 @@
             justify-content: center;
             animation: float 3s ease-in-out infinite;
             transition: transform 0.1s ease-out;
+            /*margin-top: -40px; /* ← поднять планету выше */*/
         }
 
         .planet {
@@ -144,7 +145,7 @@
             z-index: 5;
             left: 50%;
             top: 50%;
-            transform: translate(-50%, -50%);
+            transform: translate(-50%, -47.5%); 
         }
 
         .orbit-item {
@@ -241,7 +242,7 @@
         }
 
         .upgrade-item.best-cp::before {
-            content: '最佳 CP';
+            content: 'Лучший CP';
             position: absolute;
             top: -10px;
             right: 10px;
@@ -397,31 +398,31 @@
           display: flex;
           flex-wrap: wrap;
           gap: 8px;
-          min-height: 80px; /* ??擃漲??*/
-          max-height: 160px; /* ??桃????憭折?摨?*/
+          min-height: 80px; /* минимальная высота блока */
+          max-height: 160px; /* максимальная высота области прокрутки */
           padding: 15px;
           background: rgba(0, 0, 0, 0.25);
           border-radius: 8px;
           align-items: center;
           justify-content: center;
           border: 1px solid rgba(255, 255, 255, 0.05);
-          overflow-y: auto; /* ?嗅摰寥?憭?憿舐內?皛曉?璇?*/
-          overflow-x: hidden; /* ?梯?瘞游像皞Ｗ */
+          overflow-y: auto; /* вертикальная прокрутка при переполнении */
+          overflow-x: hidden; /* горизонтальное переполнение скрыто */
         }
 
-        /* ?寞??蝯見撘?*/
+        /* Стили специальных групп */
         .side-item-group.special-group {
-          border: 2px solid #cd7f32; /* ? */
+          border: 2px solid #cd7f32; /* бронза */
           background: rgba(205, 127, 50, 0.1);
         }
 
         .side-item-group.special-group.silver {
-          border: 2px solid #c0c0c0; /* ???*/
+          border: 2px solid #c0c0c0; /* серебро */
           background: rgba(192, 192, 192, 0.1);
         }
 
         .side-item-group.special-group.gold {
-          border: 2px solid #ffd700; /* ? */
+          border: 2px solid #ffd700; /* золото */
           background: rgba(255, 215, 0, 0.1);
           box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
         }
@@ -451,7 +452,7 @@
           background: rgba(255, 215, 0, 0.2);
         }
 
-        /* ?芸?蝢拙蝯?遝??璅?? */
+        /* Стили полосы прокрутки */
         .side-item-group::-webkit-scrollbar {
           width: 4px;
         }
@@ -470,7 +471,7 @@
           background: rgba(255, 255, 255, 0.4);
         }
 
-        /* ?芸?蝢拙蝯?遝??璅?? */
+        /* Стили полосы прокрутки */
         .side-item-group::-webkit-scrollbar {
           width: 4px;
         }
@@ -510,13 +511,22 @@
             100% { opacity: 1; transform: scale(1); }
         }
 
-        .score-container {
+        /*.score-container {
           text-align: center;
           margin-bottom: 100px;
           position: relative;
           z-index: 15;
           transform: translateY(-80px);
-        }
+        }*/
+
+        .score-container {
+            text-align: center;
+            position: absolute;
+            top: 20px;          /* регулируйте высоту счёта здесь */
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 15;
+            }
 
         #score {
             font-size: 3.5rem;
@@ -663,8 +673,9 @@
 
         .control-panel {
             position: absolute;
-            top: 10px;
-            left: 20px;
+            /*top: 180px;*/
+            bottom: 10px;
+            left: 10px;
             z-index: 50;
             background: rgba(0,0,0,0.6);
             padding: 10px;
@@ -722,9 +733,13 @@
                 margin-top: 0;
                 animation-duration: 4s;
                 max-height: 240px;
+                /*margin-top: -40px; /* ← поднять планету выше */*/
             }
+            
             .orbit-container { width: 240px; height: 240px; }
+            
             .orbit-item { font-size: 20px; width: 26px; height: 26px; }
+            
             .score-container {
                 position: absolute;
                 top: 100px;
@@ -734,7 +749,7 @@
                 text-align: center;
                 width: calc(100% - 24px);
                 z-index: 20;
-            }
+
             #score {
                 font-size: clamp(2rem, 9vw, 3rem);
             }
@@ -793,7 +808,7 @@
     <div class="game-area">
         <div class="score-container">
             <div id="score">0</div>
-            <div class="per-sec">每秒星能: <span id="gps">0</span></div>
+            <div class="per-sec">Звёздная энергия в секунду: <span id="gps">0</span></div>
         </div>
         <div class="planet-container" id="planetBtn">
             <div class="planet">🌍</div>
@@ -806,26 +821,24 @@
     <div class="control-panel">
         <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: #fff; font-size: 14px;">
             <input type="checkbox" id="autoBuyCheckbox" onchange="toggleAutoBuy()" style="width: 18px; height: 18px; cursor: pointer;">
-            <span>自動購買最佳 CP 道具</span>
+            <span>Автопокупка лучшего CP-предмета</span>
         </label>
         <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: #fff; font-size: 14px; margin-top: 8px;">
             <input type="checkbox" id="numberUnitCheckbox" onchange="toggleNumberUnits()" style="width: 18px; height: 18px; cursor: pointer;">
-            <span>星能顯示單位</span>
+            <span>Показывать единицы звёздной энергии</span>
         </label>
-        <button onclick="multiplyScoreByTen()" style="margin-top: 10px; width: 100%; background: rgba(108, 92, 231, 0.85); color: #fff; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; padding: 8px 10px; cursor: pointer; font-size: 13px;">測試：星能 x10</button>
+        <button onclick="multiplyScoreByTen()" style="margin-top: 10px; width: 100%; background: rgba(108, 92, 231, 0.85); color: #fff; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; padding: 8px 10px; cursor: pointer; font-size: 13px;">Тест: звёздная энергия x10</button>
     </div>
     <div class="shop-area">
         <div class="gold-control">
-            <h3>特殊強化</h3>
-            <button class="gold-toggle active" id="goldToggle" onclick="toggleGoldShop()">收合</button>
+            <h3>Спец-усиления</h3>
+            <button class="gold-toggle active" id="goldToggle" onclick="toggleGoldShop()">Свернуть</button>
         </div>
         <div class="gold-shop-container" id="goldShopContainer"></div>
-        <h2>升級商店</h2>
+        <h2>Магазин улучшений</h2>
         <div id="upgrades-list"></div>
-        <button class="reset-btn" onclick="resetGame()">重置遊戲</button>
+        <button class="reset-btn" onclick="resetGame()">Сбросить игру</button>
     </div>
     <script src="game.js"></script>
 </body>
 </html>
-
-
